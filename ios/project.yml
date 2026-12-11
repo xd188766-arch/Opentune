@@ -22,8 +22,6 @@ targets:
       properties:
         CFBundleDisplayName: 星闪
         UILaunchScreen: {}
-        UIApplicationSceneManifest:
-          UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         NSAppTransportSecurity:
@@ -33,3 +31,12 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.xingshan.app
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: "NO"
+schemes:
+  OpenTune:
+    build:
+      targets:
+        OpenTune: all
+    run:
+      config: Release
+    archive:
+      config: Release
