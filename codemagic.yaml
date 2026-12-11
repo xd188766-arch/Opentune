@@ -1,0 +1,34 @@
+workflows:
+  ios-unsigned:
+    name: 星闪 iOS 未签名包
+    max_build_duration: 40
+    environment:
+      xcode: latest
+      vars:
+        SCHEME: OpenTune
+    scripts:
+      - name: 生成 Xcode 工程
+        script: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          cd ios
+          xcodegen generate --spec project.yml
+          ls -la
+      - name: 编译 Release（不签名）
+        script: |
+          cd ios
+          xcodebuild -project OpenTune.xcodeproj -scheme "$SCHEME" \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" PROVISIONING_PROFILE_SPECIFIER=""
+      - name: 打包成 ipa
+        script: |
+          cd ios
+          APP=$(find build -name 'OpenTune.app' -type d | head -1)
+          echo "app=$APP"
+          rm -rf unsigned && mkdir -p unsigned/Payload
+          cp -R "$APP" unsigned/Payload/
+          cd unsigned && zip -qr ../XingShan-unsigned.ipa Payload
+          cd .. && ls -la XingShan-unsigned.ipa
+    artifacts:
+      - ios/XingShan-unsigned.ipa
