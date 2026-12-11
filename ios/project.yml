@@ -2,7 +2,7 @@ name: OpenTune
 options:
   bundleIdPrefix: com.xingshan
   deploymentTarget:
-    iOS: "13.0"
+    iOS: "15.0"
   createIntermediateGroups: true
 settings:
   base:
